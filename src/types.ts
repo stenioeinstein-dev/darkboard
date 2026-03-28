@@ -57,3 +57,9 @@ export type ToolbarPosition = 'top' | 'bottom' | 'left' | 'right';
 export type ZoomPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
 
 export type UndoRedoPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
+
+export interface Page {
+  id: string;
+  name?: string;
+  shapes?: Shape[];
+}

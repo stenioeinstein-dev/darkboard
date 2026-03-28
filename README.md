@@ -1,4 +1,6 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+##### Imagem em formato desktop.
+
+<img src="public/darkboard.png" alt="Image desktop" style="width:400px;height:auto;">
 
 ## Getting Started
 

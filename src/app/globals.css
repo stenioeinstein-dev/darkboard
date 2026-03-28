@@ -1,26 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Indie+Flower&family=Inter:wght@400;500;600&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer utilities {
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #27272a;
+    border-radius: 10px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #3f3f46;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.custom-sketch-picker .sketch-picker {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+.custom-sketch-picker .sketch-picker > div {
+  border-color: #27272a !important;
+}
+
+/* Saturation picker */
+.custom-sketch-picker .sketch-picker > div:nth-child(1) {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  padding-bottom: 65% !important; /* Make it more rectangular */
+}
+
+/* Hue and Alpha sliders container */
+.custom-sketch-picker .sketch-picker > div:nth-child(2) {
+  margin-top: 16px !important;
+}
+
+/* Sliders */
+.custom-sketch-picker .sketch-picker > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div,
+.custom-sketch-picker .sketch-picker > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div {
+  border-radius: 8px !important;
+  height: 12px !important;
+}
+
+/* Color preview box */
+.custom-sketch-picker .sketch-picker > div:nth-child(2) > div:nth-child(2) {
+  display: none !important; /* Hide the color preview box to match screenshot */
+}
+
+/* Input labels (Hex, R, G, B, A) */
+.custom-sketch-picker .sketch-picker label {
+  color: #71717a !important;
+  padding-bottom: 8px !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+/* Input fields */
+.custom-sketch-picker .sketch-picker input {
+  background-color: #18181b !important;
+  color: #e4e4e7 !important;
+  border: 1px solid #27272a !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+  padding: 6px 0 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 11px !important;
+}
+
+/* Inputs container */
+.custom-sketch-picker .sketch-picker > div:nth-child(3) {
+  margin-top: 16px !important;
+}
+
+/* Preset colors container */
+.custom-sketch-picker .sketch-picker > div:last-child {
+  border-top: 1px solid #27272a !important;
+  padding-top: 20px !important;
+  margin-top: 20px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  justify-content: center !important;
+}
+
+/* Preset color swatches */
+.custom-sketch-picker .sketch-picker > div:last-child > span > div {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 6px !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1) !important;
+  margin: 0 !important;
+  transition: transform 0.2s ease !important;
+}
+
+.custom-sketch-picker .sketch-picker > div:last-child > span > div:hover {
+  transform: scale(1.15) !important;
 }
